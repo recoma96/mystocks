@@ -8,7 +8,7 @@ export interface PortfolioSummary {
   /** 순수 보유 현금 (SGOV 제외) */
   cashBalance: number;
   /** 보유 SGOV 평가금 (대기자금의 일부) */
-  sgovBalance: number;
+  sgovBalance?: number;
   /** 수수료를 제외한 투자손익금 */
   profitAmountExcludingFees: number;
 }

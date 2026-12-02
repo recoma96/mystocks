@@ -42,7 +42,7 @@ export function AllocationCard({ data }: AllocationCardProps) {
   // 투자 종목은 비중이 큰 순서대로, 대기자금(현금+SGOV)은 정렬과 무관하게 맨 뒤로 보내 도넛 왼쪽에 모아둔다.
   const slices = [...investmentSlices, cashSlice, ...(sgovSlice ? [sgovSlice] : [])];
 
-  const reserveBalance = portfolio.cashBalance + portfolio.sgovBalance;
+  const reserveBalance = portfolio.cashBalance + (portfolio.sgovBalance ?? 0);
   const reservePercent = (reserveBalance / portfolio.totalValue) * 100;
 
   return (
